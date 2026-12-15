@@ -17,7 +17,7 @@
     const scene = new T.Scene(), FOV = 28;
     const cam = new T.PerspectiveCamera(FOV, 1, .1, 20);
     cam.position.z = .56 / Math.tan(FOV * Math.PI / 360);
-    const coin = lib.makeCoin(T, face, env, .5, .12, { bump: .35, metal: 1, rough: .16, glow: .06, emissive: 0x6a4000, env: 1.9, rimColor: 0xffc53a, rimRough: .18, rimEnv: 1.9, reeded: .6, bead: false, zoom: 1 });
+    const coin = lib.makeCoin(T, face, env, .5, .12, { bump: .9, metal: 1, rough: .16, glow: .06, emissive: 0x6a4000, env: 1.9, rimColor: 0xffc53a, rimRough: .18, rimEnv: 1.9, reeded: .6, bead: false, zoom: 1 });
     scene.add(coin);
     const key = new T.DirectionalLight(0xfff0cf, 1.6); key.position.set(-1, 1.2, 2); scene.add(key);
     scene.add(new T.AmbientLight(0xffe2a8, .45));
