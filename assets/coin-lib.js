@@ -2,6 +2,15 @@
 export function makeEnv(T, renderer, o = {}) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 256;
   const x = c.getContext('2d');
+  if (o.gold) {
+    { const bg = x.createLinearGradient(0, 0, 0, 256); bg.addColorStop(0, '#5a4220'); bg.addColorStop(.5, '#2a1d0c'); bg.addColorStop(1, '#4a3418'); x.fillStyle = bg; x.fillRect(0, 0, 512, 256); }
+    const strip = (px, py, w, h, col) => { const gr = x.createLinearGradient(px, 0, px + w, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(px, py, w, h); };
+    strip(50, 10, 46, 236, '#fff6e0'); strip(170, 30, 22, 200, '#ffe7b0'); strip(300, 0, 60, 256, '#ffffff'); strip(420, 40, 30, 180, '#ffd98a'); strip(240, 20, 40, 220, '#ffe9b8'); strip(470, 0, 50, 256, '#fff1cf');
+    const hz = x.createLinearGradient(0, 118, 0, 138); hz.addColorStop(0, 'rgba(0,0,0,0)'); hz.addColorStop(.5, 'rgba(255,225,160,.9)'); hz.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = hz; x.fillRect(0, 118, 512, 20);
+    x.fillStyle = 'rgba(120,80,30,.35)'; x.fillRect(0, 200, 512, 56);
+    const t0 = new T.CanvasTexture(c); t0.mapping = T.EquirectangularReflectionMapping; t0.colorSpace = T.SRGBColorSpace;
+    const pm0 = new T.PMREMGenerator(renderer); const env0 = pm0.fromEquirectangular(t0).texture; t0.dispose(); pm0.dispose(); return env0;
+  }
   const g = x.createLinearGradient(0, 0, 0, 256);
   if (o.studio) { g.addColorStop(0, '#3a3a40'); g.addColorStop(.48, '#b8b0a0'); g.addColorStop(.52, '#1a1714'); g.addColorStop(1, '#050505'); }
   else { g.addColorStop(0, '#2a2018'); g.addColorStop(.5, '#6b5030'); g.addColorStop(1, '#120d09'); }
@@ -19,9 +28,11 @@ export function makeEnv(T, renderer, o = {}) {
   return env;
 }
 
-export async function loadFace(T, src) {
-  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+export async function loadFace(T, src, bumpSrc) {
+  const load = (u) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
+  const img = await load(src);
   const map = new T.Texture(img); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4; map.needsUpdate = true;
+  if (bumpSrc) { const bimg = await load(bumpSrc); const bump = new T.Texture(bimg); bump.anisotropy = 4; bump.needsUpdate = true; return { map, bump }; }
   // height map from luminance: brighter = raised (letter, wreath, rim)
   const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
   const x = c.getContext('2d'); x.drawImage(img, 0, 0);
@@ -56,6 +67,12 @@ export function makeCoin(T, face, env, radius, thick = .1, o = {}) {
     new T.MeshStandardMaterial({ color: o.rimColor ?? 0xd9a63a, metalness: 1, roughness: o.rimRough ?? .28, envMap: env, envMapIntensity: o.rimEnv ?? 1.4 })
   );
   rim.rotation.x = Math.PI / 2;
+  if (o.reeded) {
+    const rc = document.createElement('canvas'); rc.width = 512; rc.height = 8; const rx = rc.getContext('2d');
+    for (let i = 0; i < 512; i += 4) { rx.fillStyle = '#fff'; rx.fillRect(i, 0, 2, 8); rx.fillStyle = '#000'; rx.fillRect(i + 2, 0, 2, 8); }
+    const rt = new T.CanvasTexture(rc); rt.wrapS = rt.wrapT = T.RepeatWrapping; rt.repeat.set(2, 1);
+    rim.material.bumpMap = rt; rim.material.bumpScale = o.reeded; rim.material.needsUpdate = true;
+  }
   // thin raised bead around the edge for a minted look
   const bead = new T.Mesh(new T.TorusGeometry(radius * .985, t * .22, 12, 96),
     new T.MeshStandardMaterial({ color: 0xf0c25a, metalness: 1, roughness: .25, envMap: env, envMapIntensity: 1.5 }));
