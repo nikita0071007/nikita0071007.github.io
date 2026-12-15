@@ -1,14 +1,16 @@
 // Shared helpers: a real 3D coin (relief from the artwork's own luminance, metal shading, reflections).
-export function makeEnv(T, renderer) {
+export function makeEnv(T, renderer, o = {}) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 256;
   const x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, 256);
-  g.addColorStop(0, '#2a2018'); g.addColorStop(.5, '#6b5030'); g.addColorStop(1, '#120d09');
+  if (o.studio) { g.addColorStop(0, '#3a3a40'); g.addColorStop(.48, '#b8b0a0'); g.addColorStop(.52, '#1a1714'); g.addColorStop(1, '#050505'); }
+  else { g.addColorStop(0, '#2a2018'); g.addColorStop(.5, '#6b5030'); g.addColorStop(1, '#120d09'); }
   x.fillStyle = g; x.fillRect(0, 0, 512, 256);
   // soft boxes: bright warm panels that slide across the metal as the coin turns
   const box = (px, py, w, h, a) => { x.fillStyle = `rgba(255,236,190,${a})`; x.fillRect(px, py, w, h); };
   box(40, 40, 90, 70, .95); box(190, 20, 60, 90, .8); box(330, 50, 110, 60, 1); box(450, 30, 50, 100, .7);
   box(0, 128, 512, 6, .55); box(120, 170, 80, 40, .5); box(380, 175, 90, 35, .45);
+  if (o.studio) { x.fillStyle = '#fff1d0'; x.fillRect(60, 30, 70, 90); x.fillRect(300, 40, 140, 50); x.fillStyle = 'rgba(255,230,180,.8)'; x.fillRect(0, 100, 512, 10); }
   const t = new T.CanvasTexture(c);
   t.mapping = T.EquirectangularReflectionMapping; t.colorSpace = T.SRGBColorSpace;
   const pm = new T.PMREMGenerator(renderer);
@@ -42,7 +44,7 @@ export function makeCoin(T, face, env, radius, thick = .1, o = {}) {
   const faceMat = () => new T.MeshStandardMaterial({
     map: face.map, bumpMap: face.bump, bumpScale: o.bump ?? 2.2,
     metalness: o.metal ?? .85, roughness: o.rough ?? .34, envMap: env, envMapIntensity: o.env ?? 1.25,
-    emissive: 0x3a2205, emissiveMap: face.map, emissiveIntensity: o.glow ?? .35,
+    emissive: o.emissive ?? 0x3a2205, emissiveMap: face.map, emissiveIntensity: o.glow ?? .35,
     alphaTest: .4, side: T.FrontSide,
   });
   const front = new T.Mesh(new T.CircleGeometry(radius, 96), faceMat());
@@ -51,7 +53,7 @@ export function makeCoin(T, face, env, radius, thick = .1, o = {}) {
   back.rotation.y = Math.PI; back.position.z = -t / 2;
   const rim = new T.Mesh(
     new T.CylinderGeometry(radius * .995, radius * .995, t, 96, 1, true),
-    new T.MeshStandardMaterial({ color: 0xd9a63a, metalness: 1, roughness: .28, envMap: env, envMapIntensity: 1.4 })
+    new T.MeshStandardMaterial({ color: o.rimColor ?? 0xd9a63a, metalness: 1, roughness: o.rimRough ?? .28, envMap: env, envMapIntensity: o.rimEnv ?? 1.4 })
   );
   rim.rotation.x = Math.PI / 2;
   // thin raised bead around the edge for a minted look
