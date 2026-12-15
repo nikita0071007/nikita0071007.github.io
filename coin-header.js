@@ -13,11 +13,11 @@
     renderer.outputColorSpace = T.SRGBColorSpace; renderer.setClearColor(0, 0);
     renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
     const env = lib.makeEnv(T, renderer);
-    const face = await lib.loadFace(T, 'assets/coin-512.webp');
+    const face = await lib.loadFace(T, 'assets/coin-face.webp');
     const scene = new T.Scene(), FOV = 28;
     const cam = new T.PerspectiveCamera(FOV, 1, .1, 20);
     cam.position.z = .56 / Math.tan(FOV * Math.PI / 360);
-    const coin = lib.makeCoin(T, face, env, .5, .1, { bump: .3, metal: .5, rough: .5, glow: .9, env: .6, bead: false, zoom: 1.12 });
+    const coin = lib.makeCoin(T, face, env, .5, .1, { bump: .5, metal: .85, rough: .28, glow: .75, env: 1.5, bead: false, zoom: 1 });
     scene.add(coin);
     const key = new T.DirectionalLight(0xfff0cf, 1.6); key.position.set(-1, 1.2, 2); scene.add(key);
     scene.add(new T.AmbientLight(0xffe2a8, .45));
