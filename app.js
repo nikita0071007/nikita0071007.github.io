@@ -10,6 +10,7 @@ let leadId = crypto.randomUUID();
 projectForm.addEventListener('input', () => { leadId = crypto.randomUUID(); });
 projectForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  try { window.ym && ym(115095153, 'reachGoal', 'lead_form'); } catch (e) {}
   const fields = new FormData(projectForm);
   briefText.value = [
     'Здравствуйте, Никита! Хочу обсудить проект.',
@@ -284,3 +285,5 @@ fetch('reviews.json').then(r => r.ok ? r.json() : []).then(items => {
     el.append(q, n); list.appendChild(el);
   });
 }).catch(() => {});
+
+document.addEventListener('click', (e) => { const l = e.target.closest && e.target.closest('a[href*="t.me/"]'); if (l) { try { window.ym && ym(115095153, 'reachGoal', 'telegram_click'); } catch (err) {} } });
