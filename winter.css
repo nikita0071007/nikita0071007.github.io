@@ -1,0 +1,23 @@
+/* Seasonal accents only: no changes to the original hero artwork. */
+#winter-panel[hidden],#winter-snow[hidden],#winter-lights[hidden],#winter-toggle[hidden],#winter-clock[hidden]{display:none!important}
+#winter-toggle{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:1px solid #d9a44170;border-radius:50%;background:#0b1720aa;color:#e7c780;cursor:pointer;margin-left:-12px}
+#winter-toggle[aria-pressed=false]{opacity:.55}#winter-toggle:focus-visible{outline:2px solid #d9a441;outline-offset:3px}
+.header>.button{white-space:nowrap;flex-shrink:0}.header .logo{flex-shrink:0}
+#winter-lights{position:absolute;bottom:0;left:0;right:0;height:5px;border-bottom:1px solid #d9a44132;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;overflow:visible}
+#winter-lights i{width:3px;height:3px;border-radius:50%;background:#d9a441;box-shadow:0 0 5px 1px #d9a44180;animation:winter-glow 5s ease-in-out infinite alternate;animation-delay:var(--phase)}
+#winter-lights i:nth-child(3n){background:#fff0d5;box-shadow:0 0 5px #fff0d580}
+@keyframes winter-glow{0%{opacity:.3}100%{opacity:.85}}
+#winter-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mask-image:linear-gradient(to right,#000 0%,#000 34%,transparent 49%)}
+#winter-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:24px;margin:32px auto;padding:clamp(24px,4vw,56px);border:1px solid #d9a44155;border-radius:14px;background:radial-gradient(ellipse at 85% 50%,#172735,#0d1a24 68%);overflow:hidden}
+#winter-panel .winter-copy{min-width:0}#winter-panel .winter-kicker{font-size:11px;letter-spacing:3px;color:#d9a441;margin:0 0 15px}
+#winter-panel h2{font:normal clamp(27px,3vw,44px)/1.16 Georgia,serif;text-transform:uppercase;letter-spacing:0;margin:0 0 14px;color:#f5f3ec}
+#winter-description{color:#c7c9c8;margin:0 0 24px;font-size:16px;line-height:1.55}
+#winter-clock-label{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#b9b6aa}
+#winter-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:380px;margin:8px 0 26px;gap:8px}
+#winter-clock div{text-align:left}#winter-clock b{display:block;color:#e7c780;font:normal clamp(30px,4vw,48px)/1.13 Georgia,serif;font-variant-numeric:tabular-nums}#winter-clock small{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#b9b6aa}
+#winter-panel .winter-cta{border-radius:40px;padding:13px 22px;gap:8px;background:linear-gradient(150deg,#ffe4a0,#e3b85f 65%,#bb8533);color:#392a15;text-align:center;max-width:100%}
+#winter-art{width:100%;height:auto;display:block;min-width:0}
+.mini-site.festive{background:#0b1720;color:#fff4dc}.mini-site.festive .mini-hero{background:radial-gradient(ellipse at 85% 50%,#25333d,#0b1720)}.mini-site.festive .mini-sculpture{background:url('assets/winter-art.svg') center/contain no-repeat}.mini-site.festive .mini-sculpture span{display:none}
+@media(max-width:1100px) and (min-width:701px){#winter-toggle{margin-left:0}}
+@media(max-width:700px){#winter-toggle{margin-left:0;order:1}.header .menu-toggle{order:2}.header nav{order:3}#winter-panel{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px;margin:18px auto}#winter-art{max-height:210px}#winter-clock{gap:4px}#winter-snow{mask-image:linear-gradient(to bottom,#000 0%,#000 27%,transparent 42%)}#winter-clock small{letter-spacing:.65px}#winter-panel .winter-cta{font-size:12px;padding:13px 12px}}
+@media(prefers-reduced-motion:reduce){#winter-lights i{animation:none}#winter-snow{display:none!important}}

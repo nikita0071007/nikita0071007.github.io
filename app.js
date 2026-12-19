@@ -127,6 +127,7 @@ const styleNames = {
   premium: 'Сдержанный и премиальный',
   minimal: 'Светлый и минималистичный',
   bold: 'Яркий и современный',
+  festive: 'Новогодний',
 };
 const accentColors = { gold: '#e7c780', blue: '#8ec6f5', green: '#80cdb3' };
 const lightColors = { gold: '#95630e', blue: '#155b97', green: '#166852' };
@@ -135,7 +136,7 @@ const sectionNames = { services: 'Услуги', gallery: 'Работы', about:
 function updateDesign() {
   const style = document.querySelector('#design-style').value;
   const accent = designForm.querySelector('[name="accent"]:checked').value;
-  miniSite.classList.remove('premium', 'minimal', 'bold');
+  miniSite.classList.remove('premium', 'minimal', 'bold', 'festive');
   miniSite.classList.add(style);
   miniSite.style.setProperty('--accent', (style === 'minimal' ? lightColors : accentColors)[accent]);
   miniSite.style.setProperty('--cta-ink', style === 'minimal' ? '#ffffff' : '#09171e');
