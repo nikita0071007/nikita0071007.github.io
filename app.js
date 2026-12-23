@@ -26,7 +26,7 @@ projectForm.addEventListener('submit', async (event) => {
     selections.estimate,
   ].join('\n');
   briefResult.hidden = false;
-  const telegramUrl = 'https://t.me/daspasibog?text=' + encodeURIComponent(briefText.value);
+  const telegramUrl = 'https://t.me/GusevmadeWork?text=' + encodeURIComponent(briefText.value);
   document.querySelector('#send-telegram').href = telegramUrl;
   document.querySelector('#send-email').href = 'mailto:gusevmade@mail.ru?subject=' + encodeURIComponent('Заявка на проект GUSEVMADE') + '&body=' + encodeURIComponent(briefText.value);
   if (!deliveryReady) {
