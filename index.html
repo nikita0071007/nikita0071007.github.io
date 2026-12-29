@@ -51,10 +51,11 @@
  const stage=document.getElementById('cover-stage'),video=document.getElementById('golden-eagle-video'),replay=document.getElementById('cover-replay');
  if(!stage||!video||!replay)return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const sources=['assets/golden-eagle-live.mp4','assets/gemini_generated_video_9d650c07.mp4','assets/golden-eagle.mp4'];
+ const sources=['assets/golden-eagle-live.mp4?v=feca04fb','assets/gemini_generated_video_9d650c07.mp4'];
+ const idleStart=11; // Verified: eagle is already perched, coin settled.
  let visible=false,failed=false,started=false,ended=false,legacyLoaded=false,sourceIndex=0,idleTimer=0;
  const allowed=()=>visible&&!document.hidden&&!reduce.matches;
- const hasIdle=()=>Number.isFinite(video.duration)&&video.duration>=25;
+ const hasIdle=()=>sourceIndex===0&&Number.isFinite(video.duration)&&video.duration>=25;
  function clearIdle(){clearTimeout(idleTimer);idleTimer=0;}
  function fallback(){
    clearIdle();if(failed)return;failed=true;video.pause();stage.classList.remove('eagle-video-ready');
@@ -68,7 +69,7 @@
  }
  function scheduleIdle(){
    if(idleTimer||!ended||!hasIdle()||!allowed()||failed)return;
-   idleTimer=setTimeout(function(){idleTimer=0;if(!allowed()||failed||!ended)return;ended=false;video.currentTime=11;play();},45000+Math.random()*30000);
+   idleTimer=setTimeout(function(){idleTimer=0;if(!allowed()||failed||!ended)return;ended=false;video.currentTime=idleStart;play();},45000+Math.random()*30000);
  }
  function sync(){
    if(failed)return;
