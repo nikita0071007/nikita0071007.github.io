@@ -167,32 +167,7 @@ designForm.addEventListener('submit', (event) => {
 });
 updateDesign();
 
-// Articulated eagle: four independent WebP layers, transform/opacity only.
-const coverStage = document.querySelector('#cover-stage');
-const replayCover = document.querySelector('#cover-replay');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let landingTimer;
-let arrivalReady = false;
-function playCover() {
-  if (reducedMotion.matches || !arrivalReady) return;
-  clearTimeout(landingTimer);
-  coverStage.classList.remove('is-flying');
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (reducedMotion.matches) return;
-    coverStage.classList.add('is-flying');
-    landingTimer = setTimeout(() => coverStage.classList.remove('is-flying'), 5000);
-  }));
-}
-Promise.all([...coverStage.querySelectorAll('img')].map(img => img.decode())).then(() => {
-  arrivalReady = true;
-  let seen = false;
-  try { seen = sessionStorage.getItem('eagle-rig-v12'); sessionStorage.setItem('eagle-rig-v12','1'); } catch {}
-  if (!seen && window.scrollY < coverStage.clientHeight) playCover();
-}).catch(() => { replayCover.hidden = true; });
-replayCover.addEventListener('click', playCover);
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) { clearTimeout(landingTimer); coverStage.classList.remove('is-flying'); }
-});
 const topButton = document.querySelector('.back-top');
 new IntersectionObserver(entries => topButton.classList.toggle('visible', !entries[0].isIntersecting), {threshold:0}).observe(document.querySelector('.cover'));
 
