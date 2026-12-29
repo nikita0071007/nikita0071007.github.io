@@ -60,7 +60,7 @@
    clearIdle();if(failed)return;failed=true;video.pause();stage.classList.remove('eagle-video-ready');
    if(!legacyLoaded){legacyLoaded=true;const script=document.createElement('script');script.src='eagle3d.js';document.head.appendChild(script);}
  }
- function play(){video.play().catch(function(e){if(!failed&&e.name!=='AbortError'&&e.name!=='NotAllowedError')nextSource();});}
+ function play(){video.play().catch(function(){/* Media errors are handled only by the error event, avoiding duplicate fallback. */});}
  function loadSource(){started=true;ended=false;video.src=sources[sourceIndex];video.load();if(allowed())play();}
  function nextSource(){
    if(failed)return;clearIdle();stage.classList.remove('eagle-video-ready');
